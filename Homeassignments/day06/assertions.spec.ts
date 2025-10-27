@@ -1,0 +1,36 @@
+import test, { expect } from '@playwright/test'
+
+
+test("Auto Retry Assertion",async({page})=>{
+
+
+await page.goto("https://www.leafground.com/input.xhtml")
+//assertion-> expect
+
+
+await expect.soft(page.getByPlaceholder("Babu Manickam")).toBeEnabled({timeout:30000})
+await page.getByPlaceholder("Babu Manickam").fill("Dilip")
+//toBeEnabled()
+//.toBeDisabled({timeout:10000})
+//assertion -> default time is 5sec 
+//hard assert -> one line code is failed also it stop execution
+console.log("Assertion done")
+})
+
+
+test("Non Retry Assertion",async({page})=>{
+
+
+await page.goto("https://www.leafground.com/input.xhtml")
+
+
+const actValue= await page.title()
+const expValue="Input Components"
+
+
+//soft assert -> expect.soft
+expect.soft(actValue).toEqual(expValue)
+console.log("Title matched")
+
+
+})
